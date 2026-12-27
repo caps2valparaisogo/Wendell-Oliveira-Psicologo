@@ -1,0 +1,597 @@
+<!--
+================================================================================
+REGISTRO DE CÓDIGO-FONTE — PROPRIEDADE INTELECTUAL
+Projeto: Site Institucional & Área Clínica — Wendell Oliveira (Psicólogo)
+Versão: v3.0 • 27/12/2026 19:07
+Autor / Desenvolvedor / Publicador: Fabiano Pereira dos Reis
+Empresa / Marca: ® Reis Technologies || AI || — Since 2026
+Todos os direitos reservados. Reprodução ou redistribuição sem autorização proibida.
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wendell Oliveira · Psicólogo em Valparaíso/GO e On-line</title>
+  <meta name="description" content="Psicoterapia, psicanálise, neuropsicologia, ABA e altas habilidades em Valparaíso de Goiás (GO) e on-line." />
+  <meta name="author" content="Fabiano Pereira dos Reis — ® Reis Technologies || AI ||" />
+  <meta name="publisher" content="® Reis Technologies || AI ||" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span data-icon="check-circle" data-size="16" style="color:#60A5FA;display:inline-flex;"></span>
+    <span id="toastText">Salvo com sucesso.</span>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="modal-root hidden">
+    <div id="confirmBackdrop" class="modal-backdrop"></div>
+    <div class="modal-box">
+      <h3 id="confirmTitle" style="font-size:18px;font-weight:700;">Confirmar ação</h3>
+      <p id="confirmMessage" class="text-sm muted">Tem certeza que deseja continuar?</p>
+      <div class="row-end">
+        <button id="confirmCancelBtn" type="button" class="btn btn-ghost btn-sm">Cancelar</button>
+        <button id="confirmOkBtn" type="button" class="btn btn-sm" style="background:var(--danger);color:#fff;">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Creator Modal (#frCreatorModal) -->
+  <div id="frCreatorModal" class="modal-root hidden">
+    <div id="frCreatorBackdrop" class="modal-backdrop"></div>
+    <div class="modal-box" style="text-align:center;">
+      <div class="login-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" opacity="0.5"/>
+          <path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>
+          <line x1="4" y1="12" x2="20" y2="12" stroke="#FFFFFF" stroke-width="1.8" class="fr-laser-line"/>
+        </svg>
+      </div>
+      <span class="eyebrow" style="justify-content:center;">Engenharia & Tecnologia</span>
+      <h3 style="font-size:19px;font-weight:700;">® Reis Technologies || AI ||</h3>
+      <p class="text-xs muted">Desenvolvido e publicado por Fabiano Pereira dos Reis · ® Reis Technologies || AI || — Since 2026</p>
+      <div style="padding-top:6px;">
+        <button id="closeCreatorModalBtn" type="button" class="btn btn-primary btn-sm">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" id="brandLink" class="brand">
+        <span class="brand-mark">WO</span>
+        <span class="brand-text">
+          <span class="brand-name">Wendell Oliveira</span>
+          <span class="brand-sub">Psicólogo · CRP 01/28380 · 09/23302</span>
+        </span>
+        <span class="version-pill">v3.0 • 27/12/2026 19:07</span>
+      </a>
+
+      <nav id="publicNav" class="header-nav">
+        <a href="#hub" data-jump-hub="condutas">Abordagens</a>
+        <a href="#hub" data-jump-hub="temas">Temas</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="toggleWorkspaceBtn" type="button" class="btn btn-ghost btn-sm">
+          <span data-icon="lock" data-size="14" style="display:inline-flex;"></span>
+          <span id="toggleWorkspaceLabel">Área Clínica</span>
+        </button>
+        <a id="headerAgendarBtn" href="https://wa.me/5561992992265?text=Ol%C3%A1%2C%20Wendell!%20Vi%20o%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm hide-mobile">
+          Agendar
+        </a>
+        <button id="mobileMenuBtn" type="button" class="btn btn-ghost btn-icon only-mobile" aria-label="Abrir menu">
+          <span data-icon="menu" data-size="18" style="display:inline-flex;"></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-version-strip">
+      <span>Valparaíso/GO · Atendimento On-line</span>
+      <strong style="color:var(--accent);">v3.0 • 27/12/2026 19:07</strong>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="drawer-root hidden">
+    <div id="mobileBackdrop" class="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-family:'Space Grotesk',sans-serif;font-size:17px;">Menu</strong>
+          <button id="closeDrawerBtn" type="button" class="btn btn-ghost btn-icon" aria-label="Fechar menu">
+            <span data-icon="x" data-size="18" style="display:inline-flex;"></span>
+          </button>
+        </div>
+        <nav class="drawer-links">
+          <a href="#hub" class="drawer-link" data-jump-hub="condutas">Abordagens</a>
+          <a href="#hub" class="drawer-link" data-jump-hub="temas">Temas em áudio</a>
+          <a href="#como-funciona" class="drawer-link">Como funciona</a>
+          <a href="#sobre" class="drawer-link">Sobre o Wendell</a>
+          <a href="#faq" class="drawer-link">Dúvidas frequentes</a>
+        </nav>
+      </div>
+      <div class="stack">
+        <button id="drawerTherapistBtn" type="button" class="btn btn-ghost">Abrir Área Clínica</button>
+        <a href="https://wa.me/5561992992265?text=Ol%C3%A1%2C%20Wendell!%20Vi%20o%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn btn-accent">Agendar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SITE PÚBLICO v3.0 — MODERNO, SIMPLES E DIRETO                       -->
+  <!-- =================================================================== -->
+  <main id="publicView">
+    <!-- Hero -->
+    <section id="topo" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="status-chip"><span class="status-dot"></span>Agenda aberta · Presencial e On-line</span>
+          <h1 class="hero-title">Psicologia clínica clara, direta e no seu tempo.</h1>
+          <p class="lead" style="max-width:540px;">
+            Atendimento para crianças, adolescentes, adultos, casais e famílias em Valparaíso de Goiás (GO) e por vídeo para todo o Brasil.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://wa.me/5561992992265?text=Ol%C3%A1%2C%20Wendell!%20Vi%20o%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">
+              Agendar pelo WhatsApp
+              <span data-icon="arrow-right" data-size="16" style="display:inline-flex;"></span>
+            </a>
+            <a href="#hub" data-jump-hub="condutas" class="btn btn-ghost btn-lg">
+              <span data-icon="play" data-size="15" style="display:inline-flex;color:var(--accent);"></span>
+              Ouvir abordagens
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span><span data-icon="shield" data-size="15" style="color:var(--accent);display:inline-flex;"></span>Sigilo ético profissional</span>
+            <span><span data-icon="check" data-size="15" style="color:var(--live);display:inline-flex;"></span>CRP 01/28380 (DF) · 09/23302 (GO)</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="assets/img/foto_recorte.webp" alt="Wendell Oliveira, psicólogo" decoding="async" />
+          <div class="hero-float">
+            <div>
+              <strong>Wendell Oliveira</strong>
+              <span>Psicólogo · Psicanálise & Neuropsicologia</span>
+            </div>
+            <span class="hero-float-badge">Presencial / On-line</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Áreas Diretas -->
+    <section class="services-strip">
+      <div class="container services-grid">
+        <button type="button" class="service-card" data-jump-conduta="psicoterapia">
+          <span class="service-num">01</span>
+          <h3>Psicoterapia</h3>
+          <p>Acompanhamento regular para clareza, limites e saúde emocional.</p>
+          <span class="service-link">Ouvir explicação →</span>
+        </button>
+        <button type="button" class="service-card" data-jump-conduta="psicanalise">
+          <span class="service-num">02</span>
+          <h3>Psicanálise</h3>
+          <p>Fala livre e escuta sem julgamentos para compreender repetições.</p>
+          <span class="service-link">Ouvir explicação →</span>
+        </button>
+        <button type="button" class="service-card" data-jump-conduta="neuropsicologia">
+          <span class="service-num">03</span>
+          <h3>Neuropsicologia</h3>
+          <p>Atenção, memória, organização, emoções e aprendizagem.</p>
+          <span class="service-link">Ouvir explicação →</span>
+        </button>
+        <button type="button" class="service-card" data-jump-conduta="aba_ah">
+          <span class="service-num">04</span>
+          <h3>ABA & Altas Habilidades</h3>
+          <p>Desenvolvimento atípico (TEA/TDAH) e superdotação.</p>
+          <span class="service-link">Ouvir explicação →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Hub Unificado: Abordagens (4) + Temas (8) -->
+    <section id="hub" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Explicações rápidas</span>
+            <h2 class="section-title" style="margin-top:6px;">Escolha uma frente ou tema</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Filtrar explicações">
+            <button type="button" class="seg-btn is-active" data-hub-group="condutas">Abordagens (4)</button>
+            <button type="button" class="seg-btn" data-hub-group="temas">Temas (8)</button>
+          </div>
+        </div>
+
+        <div id="hubPills" class="hub-pills"></div>
+
+        <div class="hub-card">
+          <div id="hubStage" class="player-stage"></div>
+          <div class="hub-info">
+            <span id="hubTag" class="hub-tag">Abordagem Clínica</span>
+            <h3 id="hubTitle">Psicoterapia</h3>
+            <p id="hubDesc" class="text-sm" style="color:var(--ink-secondary);line-height:1.65;"></p>
+            <p id="hubNote" class="text-xs muted"></p>
+            <a id="hubWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:6px;">
+              Agendar sobre este tema
+              <span data-icon="arrow-right" data-size="15" style="display:inline-flex;"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona (3 passos diretos) -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div style="margin-bottom:24px;">
+          <span class="eyebrow">Simples e direto</span>
+          <h2 class="section-title" style="margin-top:6px;">Como funciona</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-idx">1</span>
+            <h3 style="font-size:17px;">Mensagem no WhatsApp</h3>
+            <p class="text-sm muted">Você escolhe o melhor horário e define se prefere presencial ou on-line.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-idx">2</span>
+            <h3 style="font-size:17px;">Primeira sessão</h3>
+            <p class="text-sm muted">Conversamos sobre o que te trouxe, dúvidas e como funciona a escuta clínica.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-idx">3</span>
+            <h3 style="font-size:17px;">Combinados e ritmo</h3>
+            <p class="text-sm muted">Definimos frequência e seguimos com cuidado, ética e sigilo profissional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre + Modalidades -->
+    <section id="sobre" class="section section-white">
+      <div class="container stack" style="gap:24px;">
+        <div class="about-card">
+          <div class="about-photo">
+            <img src="assets/img/ambiente_recorte_clean.webp" alt="Wendell Oliveira" loading="lazy" decoding="async" />
+          </div>
+          <div class="stack" style="gap:12px;">
+            <span class="eyebrow">Sobre o profissional</span>
+            <h2 class="section-title">Wendell Oliveira</h2>
+            <p class="text-sm" style="color:var(--ink-secondary);line-height:1.7;">
+              Psicólogo clínico com atuação em psicanálise e pós-graduação em neuropsicologia. Atende crianças, adolescentes, adultos, casais e famílias com escuta direta, acolhedora e sigilosa — presencialmente em Valparaíso de Goiás (GO) e on-line.
+            </p>
+            <div class="cred-list">
+              <span class="cred-pill">Bacharelado em Psicologia · 2024</span>
+              <span class="cred-pill">Pós em Neuropsicologia</span>
+              <span class="cred-pill">Psicanálise</span>
+              <span class="cred-pill">ABA & Altas Habilidades</span>
+              <span class="cred-pill">CRP 01/28380 (DF)</span>
+              <span class="cred-pill">CRP 09/23302 (GO)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-2">
+          <div class="mod-card">
+            <span class="eyebrow">Presencial</span>
+            <h3 style="font-size:20px;">Valparaíso de Goiás (GO)</h3>
+            <p class="text-sm muted">Consultório reservado. O endereço completo é enviado pelo WhatsApp após o agendamento.</p>
+          </div>
+          <div class="mod-card">
+            <span class="eyebrow">On-line</span>
+            <h3 style="font-size:20px;">Videochamada segura</h3>
+            <p class="text-sm muted">A mesma escuta clínica e sigilosa pelo celular ou computador, de onde você estiver.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + Final CTA -->
+    <section id="faq" class="section">
+      <div class="container stack" style="gap:48px;">
+        <div style="max-width:740px;">
+          <span class="eyebrow">Dúvidas</span>
+          <h2 class="section-title" style="margin:6px 0 20px;">Perguntas frequentes</h2>
+          <div id="faqList" class="faq-list"></div>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);color:#fff;">Pronto para agendar sua sessão?</h2>
+            <p class="text-sm" style="color:#CBD5E1;margin-top:6px;">Resposta direta pelo WhatsApp para combinar o melhor horário.</p>
+          </div>
+          <a href="https://wa.me/5561992992265?text=Ol%C3%A1%2C%20Wendell!%20Vi%20o%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">
+            Chamar no WhatsApp
+            <span data-icon="arrow-right" data-size="16" style="display:inline-flex;"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color:var(--ink);">Wendell Oliveira · Psicólogo</strong>
+          <p class="text-xs muted" style="margin-top:2px;">CRP 01/28380 (DF) · CRP 09/23302 (GO) · Valparaíso de Goiás/GO</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://instagram.com/wendelloliveirapsico" target="_blank" rel="noopener noreferrer">@wendelloliveirapsico</a>
+          <button id="footerTherapistBtn" type="button" style="background:none;border:none;color:var(--accent);font-weight:600;cursor:pointer;">Área Clínica</button>
+          <button id="frTechHeaderSlot" type="button" data-open-creator class="fr-tech-badge" title="Créditos de desenvolvimento">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" opacity="0.45"/>
+              <path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>
+              <line x1="4" y1="12" x2="20" y2="12" stroke="#2563EB" stroke-width="1.8" class="fr-laser-line"/>
+            </svg>
+            <span>® Reis Technologies || AI ||</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- ÁREA CLÍNICA (ACESSO RESTRITO)                                      -->
+  <!-- =================================================================== -->
+  <section id="therapistView" class="therapist-wrap hidden">
+    <div class="container">
+      <!-- Login Gate -->
+      <div id="therapistLoginGate" class="login-card">
+        <div style="text-align:center;">
+          <div class="login-icon"><span data-icon="lock" data-size="22" style="display:inline-flex;"></span></div>
+          <span class="eyebrow" style="margin-top:12px;">Acesso Restrito</span>
+          <h1 style="font-size:24px;margin-top:4px;">Área Clínica</h1>
+          <p class="text-xs muted" style="margin-top:6px;">Prontuários e avaliações protegidos de Wendell Oliveira.</p>
+        </div>
+        <form id="therapistLoginForm" class="stack">
+          <div class="field"><label>Profissional</label><input type="text" value="Wendell Oliveira (CRP 01/28380)" readonly class="input" style="background:var(--surface-subtle);" /></div>
+          <div class="field"><label for="loginPass">Senha</label><input id="loginPass" type="password" required autocomplete="current-password" placeholder="Digite sua senha" class="input" /></div>
+          <p id="loginError" class="text-danger hidden"></p>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+        </form>
+        <div style="text-align:center;border-top:1px solid var(--line);padding-top:14px;" class="stack">
+          <p class="text-xs muted">Senha inicial: <code>wendell2026</code></p>
+          <button id="backToPublicFromLogin" type="button" style="background:none;border:none;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;">← Voltar ao site</button>
+        </div>
+      </div>
+
+      <!-- Password Modal -->
+      <div id="passwordModal" class="modal-root hidden">
+        <div id="passwordBackdrop" class="modal-backdrop"></div>
+        <div class="modal-box">
+          <h3 style="font-size:18px;">Alterar senha</h3>
+          <form id="changePasswordForm" class="stack">
+            <div class="field"><label for="oldPassInput">Senha atual</label><input id="oldPassInput" type="password" required class="input" /></div>
+            <div class="field"><label for="newPassInput">Nova senha (mín. 6 caracteres)</label><input id="newPassInput" type="password" required minlength="6" class="input" /></div>
+            <p id="changePassError" class="text-danger hidden"></p>
+            <div class="row-end">
+              <button id="cancelPassBtn" type="button" class="btn btn-ghost btn-sm">Cancelar</button>
+              <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Private Workspace -->
+      <div id="therapistPrivateContent" class="hidden">
+        <div class="print-only" style="border-bottom:1px solid #cbd5e1;padding-bottom:12px;margin-bottom:20px;">
+          <h1 style="font-size:20px;">Prontuário Psicológico · Wendell Oliveira</h1>
+          <p class="text-xs">CRP 01/28380 (DF) · CRP 09/23302 (GO) · Valparaíso de Goiás/GO</p>
+        </div>
+
+        <div class="panel-card topbar-card no-print">
+          <div>
+            <span class="eyebrow">Área Clínica Privada</span>
+            <h1 style="font-size:22px;margin-top:4px;">Prontuário, Avaliações & IA</h1>
+            <p class="text-xs muted" style="margin-top:4px;">Paciente ativo: <strong id="activePatientBanner" style="color:var(--ink);">Nenhum selecionado</strong></p>
+          </div>
+          <div class="toolbar-actions">
+            <button id="loadDemoBtn" type="button" class="btn btn-ghost btn-sm">+ Paciente exemplo</button>
+            <button id="exportDbBtn" type="button" class="btn btn-ghost btn-sm"><span data-icon="download" data-size="14" style="display:inline-flex;"></span>Exportar JSON</button>
+            <label class="btn btn-ghost btn-sm"><span data-icon="upload" data-size="14" style="display:inline-flex;"></span>Importar JSON<input id="importDbInput" type="file" accept="application/json" class="hidden" /></label>
+            <button id="openChangePassBtn" type="button" class="btn btn-ghost btn-sm"><span data-icon="key" data-size="14" style="display:inline-flex;"></span>Senha</button>
+            <button id="lockSessionBtn" type="button" class="btn btn-primary btn-sm"><span data-icon="logout" data-size="14" style="display:inline-flex;"></span>Bloquear</button>
+          </div>
+        </div>
+
+        <div class="tabs-scroll no-print">
+          <button type="button" data-ctab="pacientes" class="clinic-tab-btn is-active">1. Pacientes (<span id="patientCount">0</span>)</button>
+          <button type="button" data-ctab="evolucao" class="clinic-tab-btn">2. Evolução</button>
+          <button type="button" data-ctab="avaliacoes" class="clinic-tab-btn">3. Avaliações & Testes</button>
+          <button type="button" data-ctab="ia" class="clinic-tab-btn">4. Assistente IA</button>
+          <button type="button" data-ctab="videos" class="clinic-tab-btn">5. Vídeos do Site</button>
+        </div>
+
+        <!-- TAB 1 -->
+        <div id="panel-pacientes" class="clinic-panel clinic-grid">
+          <div class="panel-card stack">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 style="font-size:17px;">Pacientes</h2>
+              <button id="newPatientResetBtn" type="button" style="background:none;border:none;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;">+ Novo</button>
+            </div>
+            <input id="patientSearch" type="text" placeholder="Buscar por nome ou CPF..." class="input" />
+            <div id="patientListContainer" class="patient-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head-row">
+              <h2 id="patientFormTitle" style="font-size:18px;">Cadastrar novo paciente</h2>
+              <span id="patientAgeBadge" class="badge-soft hidden"></span>
+            </div>
+            <form id="patientForm" class="form-grid">
+              <input type="hidden" id="pfId" />
+              <div class="field span-2"><label>Nome completo *</label><input id="pfNome" type="text" required class="input" /></div>
+              <div class="field"><label>CPF *</label><input id="pfCpf" type="text" required maxlength="14" placeholder="000.000.000-00" class="input" /></div>
+              <div class="field"><label>Nascimento *</label><input id="pfNascimento" type="date" required class="input" /></div>
+              <div class="field"><label>Telefone / WhatsApp *</label><input id="pfTelefone" type="tel" required class="input" /></div>
+              <div class="field"><label>Modalidade</label><select id="pfModalidade" class="input"><option>Presencial (Valparaíso/GO)</option><option>On-line por vídeo</option><option>Híbrido</option></select></div>
+              <div class="field span-2"><label>Endereço completo *</label><input id="pfEndereco" type="text" required class="input" /></div>
+              <div class="field"><label>Linha principal</label><select id="pfAbordagem" class="input"><option>Psicoterapia</option><option>Psicanálise</option><option>Avaliação / Rastreio TEA</option><option>Avaliação / Rastreio TDAH</option><option>Neuropsicologia / ABA / Altas Habilidades</option><option>Terapia de Casal / Família</option></select></div>
+              <div class="field"><label>Responsável (se menor)</label><input id="pfResponsavel" type="text" class="input" /></div>
+              <div class="span-2 row-end">
+                <button id="deletePatientBtn" type="button" class="btn btn-danger-outline btn-sm hidden">Excluir</button>
+                <button type="submit" class="btn btn-primary">Salvar prontuário</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 2 -->
+        <div id="panel-evolucao" class="clinic-panel hidden">
+          <div id="evoNoPatient" class="panel-card" style="text-align:center;padding:40px;"><p class="font-semibold">Selecione um paciente na aba Pacientes.</p></div>
+          <div id="evoWorkspace" class="hidden clinic-grid">
+            <div class="panel-card no-print">
+              <div class="panel-head-row">
+                <h2 style="font-size:18px;">Nova evolução</h2>
+                <button id="printRecordBtn" type="button" class="btn btn-ghost btn-sm"><span data-icon="printer" data-size="14" style="display:inline-flex;"></span>Imprimir</button>
+              </div>
+              <form id="evoForm" class="stack">
+                <div class="form-grid">
+                  <div class="field"><label>Data</label><input id="efData" type="date" required class="input" /></div>
+                  <div class="field"><label>Estado / Afeto</label><select id="efEstado" class="input"><option>Estável / Reflexivo</option><option>Ansioso / Em alerta</option><option>Entristecido / Elaboração</option><option>Irritado / Mobilizado</option><option>Mais leve / Aliviado</option></select></div>
+                </div>
+                <div class="field"><label>Conteúdo da sessão *</label><textarea id="efConteudo" rows="4" required class="input"></textarea></div>
+                <div class="field"><label>Intervenções / hipóteses</label><textarea id="efIntervencao" rows="3" class="input"></textarea></div>
+                <button type="submit" class="btn btn-primary">Registrar evolução</button>
+              </form>
+            </div>
+            <div class="panel-card">
+              <div class="panel-head-row">
+                <div>
+                  <h2 style="font-size:18px;">Histórico</h2>
+                  <p id="evoPatientSummary" class="text-xs muted"></p>
+                </div>
+                <span id="evoCountBadge" class="badge-soft">0 sessões</span>
+              </div>
+              <div id="evoHistoryList" class="stack"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3 -->
+        <div id="panel-avaliacoes" class="clinic-panel hidden">
+          <div id="evalNoPatient" class="panel-card" style="text-align:center;padding:40px;"><p class="font-semibold">Selecione um paciente na aba Pacientes.</p></div>
+          <div id="evalWorkspace" class="hidden">
+            <div class="tabs-scroll">
+              <button type="button" data-etab="psicoterapia" class="eval-tab-btn is-active">Psicoterapia</button>
+              <button type="button" data-etab="psicanalise" class="eval-tab-btn">Psicanálise</button>
+              <button type="button" data-etab="tea" class="eval-tab-btn">Rastreio TEA</button>
+              <button type="button" data-etab="tdah" class="eval-tab-btn">TDAH</button>
+              <button type="button" data-etab="humor" class="eval-tab-btn">GAD-7 / PHQ-9</button>
+              <button type="button" data-etab="neuro" class="eval-tab-btn">Neuro / ABA / AH</button>
+            </div>
+
+            <div id="epanel-psicoterapia" class="eval-panel panel-card">
+              <div class="panel-head-row"><h2 style="font-size:18px;">Psicoterapia</h2><button id="savePsicoterapiaBtn" type="button" class="btn btn-primary btn-sm">Salvar</button></div>
+              <div class="form-grid">
+                <div class="field"><label>Objetivos iniciais</label><textarea id="ptObjetivos" rows="3" class="input"></textarea></div>
+                <div class="field"><label>Contrato terapêutico</label><textarea id="ptContrato" rows="3" class="input"></textarea></div>
+                <div class="field"><label>Recursos e rede de apoio</label><textarea id="ptRecursos" rows="3" class="input"></textarea></div>
+                <div class="field"><label>Plano de acompanhamento</label><textarea id="ptPlano" rows="3" class="input"></textarea></div>
+              </div>
+            </div>
+
+            <div id="epanel-psicanalise" class="eval-panel panel-card hidden">
+              <div class="panel-head-row"><h2 style="font-size:18px;">Psicanálise</h2><button id="savePsicanaliseBtn" type="button" class="btn btn-primary btn-sm">Salvar</button></div>
+              <div class="form-grid">
+                <div class="field"><label>Queixa vs. Demanda</label><textarea id="psiQueixa" rows="3" class="input"></textarea></div>
+                <div class="field"><label>História e significantes</label><textarea id="psiHistoria" rows="3" class="input"></textarea></div>
+                <div class="field"><label>Sintomas e repetições</label><textarea id="psiRepeticoes" rows="3" class="input"></textarea></div>
+                <div class="field"><label>Transferência e direção</label><textarea id="psiTransferencia" rows="3" class="input"></textarea></div>
+              </div>
+            </div>
+
+            <div id="epanel-tea" class="eval-panel panel-card hidden stack">
+              <div class="panel-head-row"><h2 style="font-size:18px;">Rastreio TEA</h2><div style="display:flex;gap:8px;align-items:center;"><span id="teaScoreBadge" class="badge-soft">0 / 10 sinais</span><button id="saveTeaBtn" type="button" class="btn btn-primary btn-sm">Salvar</button></div></div>
+              <div id="teaChecklist" class="check-grid"></div>
+              <div class="field"><label>Observações clínicas</label><textarea id="teaNotas" rows="3" class="input"></textarea></div>
+            </div>
+
+            <div id="epanel-tdah" class="eval-panel panel-card hidden">
+              <div class="panel-head-row"><h2 style="font-size:18px;">Escala TDAH (18 itens)</h2><button id="saveTdahBtn" type="button" class="btn btn-primary btn-sm">Salvar</button></div>
+              <div class="kpi-strip">
+                <div class="kpi-box"><span>Desatenção (1–9)</span><strong id="tdahDesScore">0 / 27</strong></div>
+                <div class="kpi-box"><span>Hiperatividade (10–18)</span><strong id="tdahHipScore">0 / 27</strong></div>
+                <div class="kpi-box"><span>Indicador</span><strong id="tdahSummaryLabel" style="color:var(--accent);">Abaixo do limiar</strong></div>
+              </div>
+              <div id="tdahItemsContainer" class="check-grid"></div>
+            </div>
+
+            <div id="epanel-humor" class="eval-panel panel-card hidden">
+              <div class="panel-head-row"><h2 style="font-size:18px;">GAD-7 & PHQ-9</h2><button id="saveHumorBtn" type="button" class="btn btn-primary btn-sm">Salvar</button></div>
+              <div class="form-grid">
+                <div class="stack"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>GAD-7 (Ansiedade)</strong><span id="gadScoreBadge" class="badge-soft">0 pts</span></div><div id="gadContainer" class="stack"></div></div>
+                <div class="stack"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>PHQ-9 (Humor)</strong><span id="phqScoreBadge" class="badge-soft">0 pts</span></div><div id="phqContainer" class="stack"></div></div>
+              </div>
+            </div>
+
+            <div id="epanel-neuro" class="eval-panel panel-card hidden">
+              <div class="panel-head-row"><h2 style="font-size:18px;">Neuropsicologia / ABA / Altas Habilidades</h2><button id="saveNeuroBtn" type="button" class="btn btn-primary btn-sm">Salvar</button></div>
+              <div class="form-grid">
+                <div class="field"><label>Funções executivas, atenção e memória</label><textarea id="neuroExec" rows="3" class="input"></textarea></div>
+                <div class="field"><label>Análise Funcional (ABA)</label><textarea id="neuroAba" rows="3" class="input"></textarea></div>
+                <div class="field"><label>Altas Habilidades / Superdotação</label><textarea id="neuroAh" rows="3" class="input"></textarea></div>
+                <div class="field"><label>Testes SATEPSI e encaminhamentos</label><textarea id="neuroTestes" rows="3" class="input"></textarea></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4 -->
+        <div id="panel-ia" class="clinic-panel hidden clinic-grid">
+          <div class="panel-card stack">
+            <h2 style="font-size:18px;">Assistente Clínico com IA</h2>
+            <div class="field"><label>Tipo de rascunho</label><select id="aiTaskSelect" class="input"><option value="evolucao">Evolução Clínica</option><option value="formulacao">Formulação de Caso</option><option value="devolutiva">Devolutiva</option><option value="proximos">Focos para próxima sessão</option></select></div>
+            <div class="field"><label>Anotações rápidas (opcional)</label><textarea id="aiRawNotes" rows="4" class="input"></textarea></div>
+            <details class="text-xs muted" style="background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--line);">
+              <summary style="cursor:pointer;font-weight:600;color:var(--ink);">Chave Gemini API (opcional)</summary>
+              <input id="geminiKeyInput" type="password" placeholder="AIza..." class="input" style="margin-top:8px;" />
+            </details>
+            <button id="runAiBtn" type="button" class="btn btn-accent"><span data-icon="sparkles" data-size="15" style="display:inline-flex;"></span><span id="runAiLabel">Gerar rascunho clínico</span></button>
+          </div>
+          <div class="panel-card stack">
+            <div class="panel-head-row" style="margin-bottom:0;">
+              <h3 style="font-size:16px;">Resultado editável</h3>
+              <div style="display:flex;gap:8px;">
+                <button id="copyAiBtn" type="button" class="btn btn-ghost btn-sm">Copiar</button>
+                <button id="sendAiToEvoBtn" type="button" class="btn btn-primary btn-sm">Salvar como Evolução</button>
+              </div>
+            </div>
+            <textarea id="aiOutput" rows="13" class="input" placeholder="O rascunho aparecerá aqui..."></textarea>
+          </div>
+        </div>
+
+        <!-- TAB 5 -->
+        <div id="panel-videos" class="clinic-panel hidden panel-card">
+          <div class="panel-head-row">
+            <div>
+              <h2 style="font-size:18px;">Vídeos das Abas Públicas</h2>
+              <p class="text-xs muted">Cole um link do YouTube ou MP4 direto em cada item.</p>
+            </div>
+            <button id="saveVideosBtn" type="button" class="btn btn-primary btn-sm">Salvar vídeos</button>
+          </div>
+          <div id="videoManagerGrid" class="video-mgr-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a id="floatingWa" href="https://wa.me/5561992992265?text=Ol%C3%A1%2C%20Wendell!%20Vi%20o%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn btn-accent floating-wa" aria-label="Conversar no WhatsApp">
+    <span data-icon="message" data-size="17" style="display:inline-flex;"></span>
+    <span class="hide-mobile">WhatsApp</span>
+  </a>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
