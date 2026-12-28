@@ -2,7 +2,7 @@
 ================================================================================
 REGISTRO DE CÓDIGO-FONTE — PROPRIEDADE INTELECTUAL
 Projeto: Site Institucional & Área Clínica — Wendell Oliveira (Psicólogo)
-Versão: v3.0 • 27/12/2026 19:07
+Versão: v3.1 • 28/12/2026 00:52
 Autor / Desenvolvedor / Publicador: Fabiano Pereira dos Reis
 Empresa / Marca: ® Reis Technologies || AI || — Since 2026
 Todos os direitos reservados. Reprodução ou redistribuição sem autorização proibida.
@@ -25,7 +25,7 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
 <body>
 
   <div id="toast" class="toast" role="status" aria-live="polite">
-    <span data-icon="check-circle" data-size="16" style="color:#60A5FA;display:inline-flex;"></span>
+    <span data-icon="check-circle" data-size="16" style="color:#7FD4C1;display:inline-flex;"></span>
     <span id="toastText">Salvo com sucesso.</span>
   </div>
 
@@ -47,7 +47,7 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
     <div id="frCreatorBackdrop" class="modal-backdrop"></div>
     <div class="modal-box" style="text-align:center;">
       <div class="login-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="1.8" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7FD4C1" stroke-width="1.8" aria-hidden="true">
           <circle cx="12" cy="12" r="9" opacity="0.5"/>
           <path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>
           <line x1="4" y1="12" x2="20" y2="12" stroke="#FFFFFF" stroke-width="1.8" class="fr-laser-line"/>
@@ -71,10 +71,11 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
           <span class="brand-name">Wendell Oliveira</span>
           <span class="brand-sub">Psicólogo · CRP 01/28380 · 09/23302</span>
         </span>
-        <span class="version-pill">v3.0 • 27/12/2026 19:07</span>
+        <span class="version-pill">v3.1 • 28/12/2026 00:52</span>
       </a>
 
       <nav id="publicNav" class="header-nav">
+        <a href="#cuidados">Check-in & Respiração</a>
         <a href="#hub" data-jump-hub="condutas">Abordagens</a>
         <a href="#hub" data-jump-hub="temas">Temas</a>
         <a href="#sobre">Sobre</a>
@@ -82,6 +83,14 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
       </nav>
 
       <div class="header-actions">
+        <button id="frTechHeaderSlot" type="button" data-open-creator class="fr-tech-badge header-tech-slot" title="Créditos de desenvolvimento">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" opacity="0.45"/>
+            <path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>
+            <line x1="4" y1="12" x2="20" y2="12" stroke="#0F5C5C" stroke-width="1.8" class="fr-laser-line"/>
+          </svg>
+          <span>® Reis Technologies || AI ||</span>
+        </button>
         <button id="toggleWorkspaceBtn" type="button" class="btn btn-ghost btn-sm">
           <span data-icon="lock" data-size="14" style="display:inline-flex;"></span>
           <span id="toggleWorkspaceLabel">Área Clínica</span>
@@ -96,7 +105,7 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
     </div>
     <div class="mobile-version-strip">
       <span>Valparaíso/GO · Atendimento On-line</span>
-      <strong style="color:var(--accent);">v3.0 • 27/12/2026 19:07</strong>
+      <strong style="color:var(--accent);">v3.1 • 28/12/2026 00:52</strong>
     </div>
   </header>
 
@@ -112,6 +121,7 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
           </button>
         </div>
         <nav class="drawer-links">
+          <a href="#cuidados" class="drawer-link">Check-in & Respiração</a>
           <a href="#hub" class="drawer-link" data-jump-hub="condutas">Abordagens</a>
           <a href="#hub" class="drawer-link" data-jump-hub="temas">Temas em áudio</a>
           <a href="#como-funciona" class="drawer-link">Como funciona</a>
@@ -127,7 +137,7 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
   </div>
 
   <!-- =================================================================== -->
-  <!-- SITE PÚBLICO v3.0 — MODERNO, SIMPLES E DIRETO                       -->
+  <!-- SITE PÚBLICO v3.1 — PSIQUIATRIA CLÍNICA, CUIDADOS & INTERATIVIDADE                       -->
   <!-- =================================================================== -->
   <main id="publicView">
     <!-- Hero -->
@@ -135,18 +145,18 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="status-chip"><span class="status-dot"></span>Agenda aberta · Presencial e On-line</span>
-          <h1 class="hero-title">Psicologia clínica clara, direta e no seu tempo.</h1>
+          <h1 class="hero-title">Cuidado clínico em saúde mental com acolhimento e clareza.</h1>
           <p class="lead" style="max-width:540px;">
-            Atendimento para crianças, adolescentes, adultos, casais e famílias em Valparaíso de Goiás (GO) e por vídeo para todo o Brasil.
+            Psicologia clínica, psicanálise e neuropsicologia para crianças, adolescentes, adultos, casais e famílias em Valparaíso de Goiás (GO) e on-line.
           </p>
           <div class="hero-cta-row">
             <a href="https://wa.me/5561992992265?text=Ol%C3%A1%2C%20Wendell!%20Vi%20o%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">
               Agendar pelo WhatsApp
               <span data-icon="arrow-right" data-size="16" style="display:inline-flex;"></span>
             </a>
-            <a href="#hub" data-jump-hub="condutas" class="btn btn-ghost btn-lg">
-              <span data-icon="play" data-size="15" style="display:inline-flex;color:var(--accent);"></span>
-              Ouvir abordagens
+            <a href="#cuidados" class="btn btn-ghost btn-lg">
+              <span data-icon="heart" data-size="15" style="display:inline-flex;color:var(--accent);"></span>
+              Fazer check-in rápido
             </a>
           </div>
           <div class="hero-meta">
@@ -195,6 +205,119 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
           <p>Desenvolvimento atípico (TEA/TDAH) e superdotação.</p>
           <span class="service-link">Ouvir explicação →</span>
         </button>
+      </div>
+    </section>
+
+    <!-- Trilha Interativa de Queixas Clínicas -->
+    <section class="symptom-bar" aria-label="O que trouxe você aqui">
+      <div class="container symptom-bar-inner">
+        <span class="symptom-label">O que trouxe você aqui hoje? Toque para ir direto ao conteúdo:</span>
+        <div id="symptomChips" class="symptom-chips">
+          <button type="button" class="symptom-chip" data-sym-group="temas" data-sym-id="ansiedade">Ansiedade acelerada</button>
+          <button type="button" class="symptom-chip" data-sym-group="temas" data-sym-id="depressao">Tristeza ou desânimo</button>
+          <button type="button" class="symptom-chip" data-sym-group="temas" data-sym-id="burnout">Esgotamento / Burnout</button>
+          <button type="button" class="symptom-chip" data-sym-group="temas" data-sym-id="luto">Luto e perdas</button>
+          <button type="button" class="symptom-chip" data-sym-group="temas" data-sym-id="relacionamentos">Relacionamentos</button>
+          <button type="button" class="symptom-chip" data-sym-group="temas" data-sym-id="autoestima">Autoestima</button>
+          <button type="button" class="symptom-chip" data-sym-group="temas" data-sym-id="infantil">Crianças e adolescentes</button>
+          <button type="button" class="symptom-chip" data-sym-group="temas" data-sym-id="casal">Terapia de casal</button>
+          <button type="button" class="symptom-chip" data-sym-group="condutas" data-sym-id="neuropsicologia">Foco / Atenção / Memória</button>
+          <button type="button" class="symptom-chip" data-sym-group="condutas" data-sym-id="aba_ah">TEA / TDAH / Altas Habilidades</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Espaço Interativo: Check-in Emocional + Respiração Guiada -->
+    <section id="cuidados" class="section">
+      <div class="container">
+        <div style="margin-bottom:22px;">
+          <span class="eyebrow">Cuidado imediato</span>
+          <h2 class="section-title" style="margin-top:6px;">Ferramentas rápidas para o seu momento</h2>
+        </div>
+
+        <div class="care-interactive-grid">
+          <!-- Check-in Emocional -->
+          <div class="care-card" id="checkinCard">
+            <div class="care-card-head">
+              <div>
+                <h3 style="font-size:20px;">Check-in emocional de 30 segundos</h3>
+                <p class="text-xs muted" style="margin-top:4px;">Triagem educativa rápida (não substitui avaliação clínica).</p>
+              </div>
+              <span class="care-pill-badge" id="checkinStepBadge">0/3</span>
+            </div>
+
+            <div class="checkin-progress" aria-hidden="true">
+              <div class="checkin-progress-fill" id="checkinProgressFill"></div>
+            </div>
+
+            <div class="checkin-q" data-checkin-q="ansiedade">
+              <span class="checkin-q-title">1. Como está seu nível de tensão ou ansiedade nos últimos dias?</span>
+              <div class="checkin-opts">
+                <button type="button" class="checkin-opt" data-q="ansiedade" data-val="0">Leve / sob controle</button>
+                <button type="button" class="checkin-opt" data-q="ansiedade" data-val="1">Frequente / cansativa</button>
+                <button type="button" class="checkin-opt" data-q="ansiedade" data-val="2">Intensa / travando o dia</button>
+              </div>
+            </div>
+
+            <div class="checkin-q" data-checkin-q="sono">
+              <span class="checkin-q-title">2. Como tem sido a qualidade do seu sono?</span>
+              <div class="checkin-opts">
+                <button type="button" class="checkin-opt" data-q="sono" data-val="0">Descanso bem</button>
+                <button type="button" class="checkin-opt" data-q="sono" data-val="1">Acordo cansado(a)</button>
+                <button type="button" class="checkin-opt" data-q="sono" data-val="2">Insônia ou sono agitado</button>
+              </div>
+            </div>
+
+            <div class="checkin-q" data-checkin-q="energia">
+              <span class="checkin-q-title">3. Como estão sua energia e motivação?</span>
+              <div class="checkin-opts">
+                <button type="button" class="checkin-opt" data-q="energia" data-val="0">Estáveis</button>
+                <button type="button" class="checkin-opt" data-q="energia" data-val="1">Oscilando bastante</button>
+                <button type="button" class="checkin-opt" data-q="energia" data-val="2">Muito baixas / esgotamento</button>
+              </div>
+            </div>
+
+            <div id="checkinResult" class="checkin-result hidden" role="status" aria-live="polite">
+              <div class="checkin-result-title" id="checkinResultTitle"></div>
+              <p class="text-sm" id="checkinResultText" style="color:var(--ink-secondary);line-height:1.55;"></p>
+              <div class="checkin-actions">
+                <button type="button" id="checkinListenBtn" class="btn btn-primary btn-sm">Ouvir explicação recomendada</button>
+                <a id="checkinWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Conversar com Wendell no WhatsApp</a>
+                <button type="button" id="checkinResetBtn" class="btn btn-ghost btn-sm">Refazer</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Respiração Guiada -->
+          <div class="care-card breath-card" id="respiracao">
+            <div class="care-card-head">
+              <div>
+                <h3 style="font-size:20px;color:#FFFFFF;">Respiração guiada</h3>
+                <p class="text-xs muted" style="margin-top:4px;">Reduza a ativação fisiológica em poucos ciclos.</p>
+              </div>
+              <span class="care-pill-badge" style="background:rgba(255,255,255,0.14);color:#FFFFFF;" id="breathCyclesBadge">0 ciclos</span>
+            </div>
+
+            <div class="breath-modes" role="tablist" aria-label="Protocolos de respiração">
+              <button type="button" class="breath-mode-btn is-active" data-bmode="box">Equilíbrio 4-4-4-4</button>
+              <button type="button" class="breath-mode-btn" data-bmode="478">Sono 4-7-8</button>
+              <button type="button" class="breath-mode-btn" data-bmode="calm">Alívio 4-2-6</button>
+            </div>
+
+            <div class="breath-stage">
+              <div id="breathRing" class="breath-ring">
+                <span id="breathPhase" class="breath-phase-label">Pronto</span>
+                <span id="breathCounter" class="breath-counter">4</span>
+              </div>
+              <p id="breathHint" class="breath-meta">Toque em iniciar e acompanhe o movimento do círculo.</p>
+            </div>
+
+            <div class="breath-controls">
+              <button type="button" id="breathToggleBtn" class="btn btn-white btn-sm">Iniciar</button>
+              <button type="button" id="breathResetBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#FFFFFF;border-color:rgba(255,255,255,0.28);">Reiniciar</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -308,7 +431,7 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
         <div class="cta-banner">
           <div>
             <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);color:#fff;">Pronto para agendar sua sessão?</h2>
-            <p class="text-sm" style="color:#CBD5E1;margin-top:6px;">Resposta direta pelo WhatsApp para combinar o melhor horário.</p>
+            <p class="text-sm" style="color:#D4E2DF;margin-top:6px;">Resposta direta pelo WhatsApp para combinar o melhor horário.</p>
           </div>
           <a href="https://wa.me/5561992992265?text=Ol%C3%A1%2C%20Wendell!%20Vi%20o%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">
             Chamar no WhatsApp
@@ -328,11 +451,11 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
         <div class="footer-links">
           <a href="https://instagram.com/wendelloliveirapsico" target="_blank" rel="noopener noreferrer">@wendelloliveirapsico</a>
           <button id="footerTherapistBtn" type="button" style="background:none;border:none;color:var(--accent);font-weight:600;cursor:pointer;">Área Clínica</button>
-          <button id="frTechHeaderSlot" type="button" data-open-creator class="fr-tech-badge" title="Créditos de desenvolvimento">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <button type="button" data-open-creator class="fr-tech-badge mobile-creator-row" title="Créditos de desenvolvimento">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <circle cx="12" cy="12" r="9" opacity="0.45"/>
               <path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>
-              <line x1="4" y1="12" x2="20" y2="12" stroke="#2563EB" stroke-width="1.8" class="fr-laser-line"/>
+              <line x1="4" y1="12" x2="20" y2="12" stroke="#0F5C5C" stroke-width="1.8" class="fr-laser-line"/>
             </svg>
             <span>® Reis Technologies || AI ||</span>
           </button>
@@ -361,7 +484,6 @@ Todos os direitos reservados. Reprodução ou redistribuição sem autorização
           <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
         </form>
         <div style="text-align:center;border-top:1px solid var(--line);padding-top:14px;" class="stack">
-          <p class="text-xs muted">Senha inicial: <code>wendell2026</code></p>
           <button id="backToPublicFromLogin" type="button" style="background:none;border:none;color:var(--accent);font-weight:600;font-size:13px;cursor:pointer;">← Voltar ao site</button>
         </div>
       </div>
